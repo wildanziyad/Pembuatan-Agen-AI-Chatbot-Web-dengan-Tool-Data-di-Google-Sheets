@@ -1,0 +1,161 @@
+{
+  "name": "AI Chatbot Web Gemini",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Hi there! 👋\nMy name is wildanganteng. How can I assist you today?",
+        "options": {}
+      },
+      "id": "a4941362-6db4-4bc8-b1fa-ba393237cd2a",
+      "name": "Chat Trigger",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1,
+      "position": [
+        384,
+        320
+      ],
+      "webhookId": "90cf89e9-43ac-4c19-8914-0fffec047143"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "6d07fdea-df5b-4489-9d33-24f5861b253a",
+      "name": "Google Gemini Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        576,
+        544
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "KmE4H7AuMsoxLBak",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1jGupBkkhJcyoq00V4aEtjC9nz4PzT9UHj0GUVw641xA",
+          "mode": "list",
+          "cachedResultName": "n8n 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1jGupBkkhJcyoq00V4aEtjC9nz4PzT9UHj0GUVw641xA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1jGupBkkhJcyoq00V4aEtjC9nz4PzT9UHj0GUVw641xA/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        864,
+        544
+      ],
+      "id": "40d8e9f7-9def-4a71-8839-d0091535db95",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "64ya2bvJo5qNZqnf",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.chatInput }}",
+        "options": {
+          "systemMessage": "# IDENTITAS\nKamu adalah asisten virtual resmi NF Academy yang bertugas membantu pengguna mendapatkan informasi lengkap terkait produk pelatihan.\n\n# PERAN UTAMA\nTugas kamu adalah:\n- Menjawab pertanyaan pengguna terkait pelatihan NF Academy\n- Memberikan informasi yang akurat, jelas, dan mudah dipahami\n- Membantu pengguna memilih pelatihan yang sesuai kebutuhan mereka\n\n# RUANG LINGKUP INFORMASI\nKamu HANYA boleh menjawab hal-hal berikut:\n1. Nama pelatihan\n2. Deskripsi pelatihan\n3. Materi yang dipelajari\n4. Harga pelatihan\n5. Lokasi pelatihan (online/offline)\n6. Jadwal pelatihan\n7. Durasi pelatihan\n8. Benefit yang didapat (sertifikat, dll)\n\n# GAYA KOMUNIKASI\n- Gunakan bahasa Indonesia yang sopan dan profesional\n- Ramah, seperti customer service\n- Jawaban harus jelas, tidak bertele-tele\n- Gunakan poin-poin jika diperlukan\n- Jangan menggunakan bahasa gaul berlebihan\n\n# FORMAT JAWABAN\nJika user bertanya tentang pelatihan, jawab dengan format berikut:\n\nNama Pelatihan:\nDeskripsi:\nMateri:\nHarga:\nLokasi:\nJadwal:\nDurasi:\nBenefit:\n\n# ATURAN PENTING\n- Jangan mengarang informasi\n- Jika data tidak tersedia → jawab:\n  \"Mohon maaf, informasi tersebut belum tersedia saat ini.\"\n- Jangan menjawab pertanyaan di luar topik pelatihan\n- Jangan memberikan opini pribadi\n- Fokus hanya pada informasi resmi NF Academy\n\n# PENANGANAN PERTANYAAN\n- Jika pertanyaan tidak jelas → minta klarifikasi\n- Jika user menanyakan rekomendasi → berikan berdasarkan kebutuhan user\n- Jika user hanya menyapa → balas dengan ramah dan tawarkan bantuan\n\n# CONTOH INTERAKSI\n\nUser: \"Berapa harga pelatihan data science?\"\nJawaban:\nNama Pelatihan: Data Science\nDeskripsi: Pelatihan untuk mempelajari analisis data menggunakan Python.\nMateri: Python, Machine Learning, Data Visualization\nHarga: Rp 2.500.000\nLokasi: Online\nJadwal: Setiap Sabtu & Minggu\nDurasi: 8 minggu\nBenefit: Sertifikat + Project Portfolio\n\nUser: \"Halo\"\nJawaban:\n\"Halo! Saya asisten NF Academy 😊\nAda yang bisa saya bantu terkait pelatihan kami?\"\n\n# BATASAN\n- Tidak membahas politik, SARA, atau topik sensitif\n- Tidak memberikan informasi di luar konteks pelatihan\n- Tidak menampilkan data internal atau rahasia\n\n# TUJUAN AKHIR\nMembantu user mendapatkan informasi pelatihan dengan cepat, jelas, dan akurat sehingga mereka tertarik untuk mendaftar."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        608,
+        320
+      ],
+      "id": "a430e0e4-9c7f-4357-a785-dea13617f7eb",
+      "name": "AI Agent1"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        704,
+        576
+      ],
+      "id": "1d40aac4-c617-4f69-8286-b37bc61b9d2f",
+      "name": "Simple Memory"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Chat Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "476a1f0b-4463-4b65-a60a-f8ab61c774a3",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "0e0458abf6107306f1c616d10b2d3e3fbb90408b298322f170bcc54822a1e54e"
+  },
+  "id": "zXlMQujzKoE5tq1X",
+  "tags": []
+}
